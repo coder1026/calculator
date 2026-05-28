@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400&family=Balsamiq+Sans:wght@700&display=swap" rel="stylesheet">
+    <link href="img/calculator_img.png" rel="shortcut icon" type="image/x-icon">
+
+    <title>My Calculator</title>
+    <style>
+        /* 화면 크기에 따른 레이아웃 */
+        @media (max-width: 512px) { /* 20% 이하 */
+            #empty { display: block; }
+            #VerticalBody { display: none; }
+            #HorizontalBody { display: none; }
+        }
+
+        @media (min-width: 513px) and (max-width: 1152px) { /* 20% ~ 45% */
+            #empty { display: none; }
+            #VerticalBody { display: none; }
+            #HorizontalBody { display: block; } /* 가로 모드 */
+        }
+
+        @media (min-width: 1153px) { /* 45% 이상 */
+            #empty { display: none; }
+            #VerticalBody { display: block; } /* 세로 모드 */
+            #HorizontalBody { display: none; }
+        }
+
+        button {
+            background-color: rgb(85,82,82);
+            font-family: 'Lato', sans-serif;
+            font-size: 28px;
+            color: azure;
+            width: 60px;
+            height: 60px;
+            margin: 4px;
+            border-radius: 50%;
+            border: 0px;
+            text-align: center;
+        }
+
+        button:active {
+            background-color: rgb(100,100,100);
+        }
+
+        button:hover {
+            background-color: rgb(125,125,125);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 30px;
+            background-color: antiquewhite;
+        }
+
+        h1 {
+            font-family: 'Balsamiq Sans', cursive;
+            font-size: 40px;
+            color: black;
+            margin-left: 15px;
+        }
+
+        #VerticalBody, #HorizontalBody {
+            background-color: black;
+            box-shadow: 3px 3px 3px 3px gray;
+            border: 0px;
+            border-radius: 50px;
+            padding-top: 20px;
+            padding-bottom: 45px;
+            text-align: center;
+            position: relative; /* 상대 위치 설정 */
+        }
+
+        #VerticalBody {
+            width: 320px;
+            height: 480px;
+        }
+
+        #HorizontalBody {
+            width: 540px;
+            height: 480px;
+        }
+
+        #result {
+            background-color: black;
+            font-family: 'Lato', sans-serif;
+            font-size: 50px;
+            color: azure;
+            padding-top: 40px;
+            margin-right: 10px;
+            width: 240px;
+            height: 50px;
+            margin-bottom: 10px;
+            border: 0px;
+            text-align: end;
+            cursor: default;
+        }
+
+        #result:focus {
+            outline: none;
+        }
+
+        .num0 {
+            width: 130px;
+            border-radius: 45px;
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        .blank {
+            background-color: rgb(168, 168, 168);
+            width: 60px; /* 빈 버튼의 너비를 고정 */
+            height: 60px; /* 빈 버튼의 높이를 통일 */
+            border: none; /* 테두리 제거 */
+            border-radius: 50%; /* 둥근 모서리 */
+        }
+
+        .row {
+            display: flex; /* Flexbox로 버튼 정렬 */
+            justify-content: center; /* 버튼을 중앙 정렬 */
+            margin-bottom: 5px;
+        }
+
+        #divide, #multiply, #minus, #plus, #calculate {
+            background-color: rgb(255, 191, 73);
+        }
+
+        #reset, #sign, #percentage {
+            background-color: rgb(168, 168, 168);
+        }
+
+        #divide:active, #multiply:active, #minus:active, #plus:active, #calculate:active {
+            background-color: rgb(255, 255, 255);
+        }
+
+        #reset:active, #sign:active, #percentage:active {
+            background-color: rgb(199, 198, 198);
+        }
+
+        /* 이름 스타일 추가 */
+        .name {
+            position: absolute; /* 위치를 절대적으로 설정 */
+            bottom: 15px; /* 아래에서 15px 위치 */
+            right: 15px; /* 오른쪽에서 15px 위치 */
+            color: white; /* 글자 색상 */
+            font-size: 16px; /* 글자 크기 */
+        }
+    </style>
+</head>
+
+<body>
+    <div id="empty"><h1>표시할 수 없음.</h1></div>
+
+    <div id="VerticalBody">
+        <input id="result" readonly>
+        <div class="row">
+            <button id="reset">AC</button>
+            <button id="sign">+/-</button>
+            <button id="percentage">%</button>
+            <button id="operator">÷</button>
+        </div>
+    
+        <div class="row">
+            <button id="num">7</button>
+            <button id="num">8</button>
+            <button id="num">9</button>
+            <button id="operator">×</button>
+        </div>
+    
+        <div class="row">
+            <button id="num">4</button>
+            <button id="num">5</button>
+            <button id="num">6</button>
+            <button id="operator">-</button>
+        </div>
+    
+        <div class="row">
+            <button id="num">1</button>
+            <button id="num">2</button>
+            <button id="num">3</button>
+            <button id="operator">+</button>
+        </div>
+    
+        <div class="row">
+            <button id="num" class="num0">0</button>
+            <button id="decimal_point">.</button>
+            <button id="calculate">=</button>
+        </div>
+
+        <div class="name">Your Name</div> <!-- 이름 추가 -->
+    </div>
+
+    <div id="HorizontalBody">
+        <input id="result" readonly>
+
+        <div class="row">
+            <button id="reset">AC</button>
+            <button id="sign">+/-</button>
+            <button id="num">7</button>
+            <button id="num">8</button>
+            <button id="num">9</button>
+            <button id="operator">÷</button>
+        </div>
+    
+        <div class="row">
+            <button id="percentage">%</button>
+            <button id="num" class="blank"></button>
+            <button id="num">4</button>
+            <button id="num">5</button>
+            <button id="num">6</button>
+            <button id="operator">×</button>
+        </div>
+    
+        <div class="row">
+            <button id="num" class="blank"></button>
+            <button id="num" class="blank"></button>
+            <button id="num">1</button>
+            <button id="num">2</button>
+            <button id="num">3</button>
+            <button id="operator">+</button>
+        </div>
+    
+        <div class="row">
+            <button id="num" class="blank"></button>
+            <button id="num" class="blank"></button>
+            <button id="decimal_point">.</button>
+            <button id="num">0</button>
+            <button id="calculate">=</button>
+            <button id="operator">-</button>
+        </div>
+
+        <div class="name">Your Name</div> <!-- 이름 추가 -->
+    </div>
+</body>
+</html>
